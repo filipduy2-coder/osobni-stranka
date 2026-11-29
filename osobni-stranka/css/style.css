@@ -206,5 +206,47 @@ img { max-width: 100%; height: auto; }
 }
 
 @media (forced-colors: active) {
-  /* TODO */
+  body {
+    background-image: none;
+  }
+
+  :focus-visible {
+    outline: 0.1875rem solid Highlight;
+  }
+
+  .card {
+    border: 0.125rem solid CanvasText;
+    backdrop-filter: none;
+  }
+
+  th,
+  td {
+    border-color: CanvasText;
+  }
+
+  .site-header {
+    border-bottom-color: CanvasText;
+  }
+
+  footer {
+    border-top-color: CanvasText;
+  }
+
+  nav a {
+    border-color: LinkText;
+  }
+
+  nav a:hover,
+  nav a:focus-visible {
+    border-color: Highlight;
+    border-style: dashed;
+  }
+
+  .skip-link {
+    border: 0.125rem solid CanvasText;
+  }
+
+  a {
+    text-decoration: underline;
+  }
 }
