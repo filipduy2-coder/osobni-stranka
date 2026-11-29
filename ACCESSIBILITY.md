@@ -48,7 +48,7 @@ Kritéria označená „nové“ přibyla ve verzi 2.2.
 
 | Kritérium | Název | Úroveň | Stav | Kde a jak / proč ne |
 | --- | --- | --- | --- | --- |
-| 1.1.1 | Non-text Content | A | Splněno | Projekty mají popisný `alt`, anonymní obrázek je dekorativní (`alt=""`). |
+| 1.1.1 | Non-text Content | A | Splněno | Projekty mají popisný `alt`. |
 | 1.2.1 | Audio-only and Video-only (Prerecorded) | A | Nevztahuje se | Žádné audio ani video. |
 | 1.2.2 | Captions (Prerecorded) | A | Nevztahuje se | Žádné video. |
 | 1.2.3 | Audio Description or Media Alternative (Prerecorded) | A | Nevztahuje se | Žádné video. |
