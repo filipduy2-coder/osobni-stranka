@@ -137,7 +137,36 @@ img { max-width: 100%; height: auto; }
 }
 
 @media (prefers-contrast: more) {
-  /* TODO */
+  :root {
+    --barva-text: #000000;
+    --barva-pozadi: #ffffff;
+    --barva-karta: #ffffff;
+    --barva-hlavicka: #ffffff;
+    --barva-ramecek: #000000;
+    --barva-odkaz: #0000b3;
+    --barva-focus: #000000;
+  }
+  * {
+    background-image: none !important;
+    text-shadow: none !important;
+  }
+  a {
+    text-decoration: underline;
+    text-decoration-thickness: 0.125rem;
+    text-underline-offset: 0.1875rem;
+  }
+  .site-header {
+    border-bottom-width: 0.25rem;
+  }
+  nav a,
+  .card,
+  th,
+  td {
+    border-width: 0.125rem;
+  }
+  footer {
+    border-top-width: 0.25rem;
+  }
 }
 
 @media (prefers-reduced-motion: reduce) {
