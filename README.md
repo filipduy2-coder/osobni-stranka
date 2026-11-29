@@ -1,3 +1,14 @@
+# Osobní stránka
+
+## O projektu
+
+Tento projekt představuje mou osobní webovou stránku vytvořenou pomocí HTML a CSS. Stránka slouží k představení mé osoby, mých zájmů a projektů. Je navržena tak, aby byla přehledná, přístupná a dobře použitelná na mobilních telefonech, tabletech i počítačích.
+
+## Nasazená verze
+
+Web je zveřejněný pomocí GitHub Pages:
+
+[Zobrazit osobní stránku](https://filipduy2-coder.github.io/osobni-stranka/)
 ## Media rules
 
 | Pravidlo | Co se mění a proč |
