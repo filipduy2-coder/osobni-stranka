@@ -37,6 +37,7 @@ body {
   padding: 1rem;
   color: var(--barva-text);
   background-color: var(--barva-pozadi);
+  background-image: linear-gradient(135deg, #ff9a9e, #4facfe);
 }
 
 a {
@@ -83,7 +84,8 @@ nav a:focus-visible {
 }
 
 .card {
-  background-color: var(--barva-karta);
+  background-color: color-mix(in srgb, var(--barva-karta) 70%, transparent);
+  backdrop-filter: blur(1.5rem);
   border: 0.0625rem solid var(--barva-ramecek);
 }
 
@@ -197,7 +199,10 @@ img { max-width: 100%; height: auto; }
 }
 
 @media (prefers-reduced-transparency: reduce) {
-  /* TODO */
+  .card {
+    background-color: var(--barva-karta);
+    backdrop-filter: none;
+  }
 }
 
 @media (forced-colors: active) {
