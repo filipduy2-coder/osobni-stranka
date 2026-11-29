@@ -62,6 +62,13 @@ nav a {
   padding: 0.75rem 1rem;
   background-color: var(--barva-pozadi);
   border: 0.0625rem solid var(--barva-ramecek);
+  transition: background-color 0.2s ease, transform 0.2s ease;
+}
+
+nav a:hover,
+nav a:focus-visible {
+  background-color: var(--barva-karta);
+  transform: translateY(-0.125rem);
 }
 
 #projekty {
@@ -137,11 +144,56 @@ img { max-width: 100%; height: auto; }
 }
 
 @media (prefers-contrast: more) {
-  /* TODO */
+  :root {
+    --barva-text: #000000;
+    --barva-pozadi: #ffffff;
+    --barva-karta: #ffffff;
+    --barva-hlavicka: #ffffff;
+    --barva-ramecek: #000000;
+    --barva-odkaz: #0000b3;
+    --barva-focus: #000000;
+  }
+  * {
+    background-image: none !important;
+    text-shadow: none !important;
+  }
+  a {
+    text-decoration: underline;
+    text-decoration-thickness: 0.125rem;
+    text-underline-offset: 0.1875rem;
+  }
+  .site-header {
+    border-bottom-width: 0.25rem;
+  }
+  nav a,
+  .card,
+  th,
+  td {
+    border-width: 0.125rem;
+  }
+  footer {
+    border-top-width: 0.25rem;
+  }
 }
 
 @media (prefers-reduced-motion: reduce) {
-  /* TODO */
+  html {
+    scroll-behavior: auto;
+  }
+
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+
+  nav a:hover,
+  nav a:focus-visible {
+    transform: none;
+  }
 }
 
 @media (prefers-reduced-transparency: reduce) {
