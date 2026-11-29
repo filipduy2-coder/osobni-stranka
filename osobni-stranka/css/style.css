@@ -1,0 +1,263 @@
+:root {
+  color-scheme: light dark;
+
+  --barva-text: #1a1a1a;
+  --barva-pozadi: #ffffff;
+  --barva-karta: #fafafa;
+  --barva-hlavicka: #f2f2f2;
+  --barva-ramecek: #555555;
+  --barva-odkaz: #004a99;
+  --barva-focus: #005fcc;
+}
+
+:focus-visible {
+  outline: 0.1875rem solid var(--barva-focus);
+  outline-offset: 0.1875rem;
+  border-radius: 0.25rem;
+}
+
+.skip-link {
+  position: absolute;
+  left: -9999px;
+  top: 0.5rem;
+  z-index: 1000;
+  padding: 0.75rem 1rem;
+  background-color: #005fcc;
+  color: #ffffff;
+  font-weight: bold;
+  text-decoration: none;
+}
+
+.skip-link:focus {
+  left: 0.5rem;
+}
+
+body {
+  max-width: 100%;
+  padding: 1rem;
+  color: var(--barva-text);
+  background-color: var(--barva-pozadi);
+  background-image: linear-gradient(135deg, #ff9a9e, #4facfe);
+}
+
+a {
+  color: var(--barva-odkaz);
+}
+
+.site-header {
+  background-color: var(--barva-hlavicka);
+  border-bottom: 0.125rem solid var(--barva-ramecek);
+}
+
+nav ul {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+
+nav a {
+  display: block;
+  padding: 0.75rem 1rem;
+  background-color: var(--barva-pozadi);
+  border: 0.0625rem solid var(--barva-ramecek);
+  transition: background-color 0.2s ease, transform 0.2s ease;
+}
+
+nav a:hover,
+nav a:focus-visible {
+  background-color: var(--barva-karta);
+  transform: translateY(-0.125rem);
+}
+
+#projekty {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 1.5rem;
+}
+
+#projekty h2 {
+  grid-column: 1 / -1;
+  margin: 0;
+}
+
+.card {
+  background-color: color-mix(in srgb, var(--barva-karta) 70%, transparent);
+  backdrop-filter: blur(1.5rem);
+  border: 0.0625rem solid var(--barva-ramecek);
+}
+
+th, td {
+  border: 0.0625rem solid var(--barva-ramecek);
+}
+
+footer {
+  border-top: 0.125rem solid var(--barva-ramecek);
+}
+
+img { max-width: 100%; height: auto; }
+
+@media (min-width: 40em) {
+  nav ul {
+    flex-direction: row;
+    flex-wrap: wrap;
+  }
+  #projekty {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (min-width: 60em) {
+  main {
+    max-width: 60rem;
+    margin-inline: auto;
+    padding: 2rem;
+  }
+  #projekty {
+    grid-template-columns: repeat(3, 1fr);
+  }
+}
+
+@media (min-width: 80em) {
+  main {
+    max-width: 75rem;
+    padding: 3rem;
+  }
+  #projekty {
+    gap: 2.5rem;
+  }
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --barva-text: #f0f0f0;
+    --barva-pozadi: #121212;
+    --barva-karta: #1e1e1e;
+    --barva-hlavicka: #1a1a1a;
+    --barva-ramecek: #a0a0a0;
+    --barva-odkaz: #8ab4ff;
+    --barva-focus: #8ab4ff;
+  }
+  .skip-link {
+  border: 0.125rem solid #ffffff;
+  }
+}
+
+@media (prefers-contrast: more) {
+  :root {
+    --barva-text: #000000;
+    --barva-pozadi: #ffffff;
+    --barva-karta: #ffffff;
+    --barva-hlavicka: #ffffff;
+    --barva-ramecek: #000000;
+    --barva-odkaz: #0000b3;
+    --barva-focus: #000000;
+  }
+  * {
+    background-image: none !important;
+    text-shadow: none !important;
+  }
+  a {
+    text-decoration: underline;
+    text-decoration-thickness: 0.125rem;
+    text-underline-offset: 0.1875rem;
+  }
+  .site-header {
+    border-bottom-width: 0.25rem;
+  }
+  nav a,
+  .card,
+  th,
+  td {
+    border-width: 0.125rem;
+  }
+  footer {
+    border-top-width: 0.25rem;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+
+  nav a:hover,
+  nav a:focus-visible {
+    transform: none;
+  }
+}
+
+@media (prefers-reduced-transparency: reduce) {
+  .card {
+    background-color: var(--barva-karta);
+    backdrop-filter: none;
+  }
+}
+
+@media (forced-colors: active) {
+  body {
+    background-image: none;
+  }
+
+  :focus-visible {
+    outline: 0.1875rem solid Highlight;
+  }
+
+  .card {
+    border: 0.125rem solid CanvasText;
+    backdrop-filter: none;
+  }
+
+  th,
+  td {
+    border-color: CanvasText;
+  }
+
+  .site-header {
+    border-bottom-color: CanvasText;
+  }
+
+  footer {
+    border-top-color: CanvasText;
+  }
+
+  nav a {
+    border-color: LinkText;
+  }
+
+  nav a:hover,
+  nav a:focus-visible {
+    border-color: Highlight;
+    border-style: dashed;
+  }
+
+  .skip-link {
+    border: 0.125rem solid CanvasText;
+  }
+
+  a {
+    text-decoration: underline;
+  }
+}
+@media (prefers-contrast: more) and (prefers-color-scheme: dark) {
+  :root {
+    --barva-text: #ffffff;
+    --barva-pozadi: #000000;
+    --barva-karta: #000000;
+    --barva-hlavicka: #000000;
+    --barva-ramecek: #ffffff;
+    --barva-odkaz: #b3d1ff;
+    --barva-focus: #ffffff;
+  }
+}
