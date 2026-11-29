@@ -250,3 +250,14 @@ img { max-width: 100%; height: auto; }
     text-decoration: underline;
   }
 }
+@media (prefers-contrast: more) and (prefers-color-scheme: dark) {
+  :root {
+    --barva-text: #ffffff;
+    --barva-pozadi: #000000;
+    --barva-karta: #000000;
+    --barva-hlavicka: #000000;
+    --barva-ramecek: #ffffff;
+    --barva-odkaz: #b3d1ff;
+    --barva-focus: #ffffff;
+  }
+}
