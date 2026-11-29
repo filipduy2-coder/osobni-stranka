@@ -1,5 +1,17 @@
+:root {
+  color-scheme: light dark;
+
+  --barva-text: #1a1a1a;
+  --barva-pozadi: #ffffff;
+  --barva-karta: #fafafa;
+  --barva-hlavicka: #f2f2f2;
+  --barva-ramecek: #555555;
+  --barva-odkaz: #004a99;
+  --barva-focus: #005fcc;
+}
+
 :focus-visible {
-  outline: 0.1875rem solid #005fcc;
+  outline: 0.1875rem solid var(--barva-focus);
   outline-offset: 0.1875rem;
   border-radius: 0.25rem;
 }
@@ -16,13 +28,24 @@
   text-decoration: none;
 }
 
-.skip-link:focus-visible {
+.skip-link:focus {
   left: 0.5rem;
 }
 
-main {
+body {
   max-width: 100%;
   padding: 1rem;
+  color: var(--barva-text);
+  background-color: var(--barva-pozadi);
+}
+
+a {
+  color: var(--barva-odkaz);
+}
+
+.site-header {
+  background-color: var(--barva-hlavicka);
+  border-bottom: 0.125rem solid var(--barva-ramecek);
 }
 
 nav ul {
@@ -37,7 +60,8 @@ nav ul {
 nav a {
   display: block;
   padding: 0.75rem 1rem;
-  border: 0.0625rem solid #555;
+  background-color: var(--barva-pozadi);
+  border: 0.0625rem solid var(--barva-ramecek);
 }
 
 #projekty {
@@ -49,6 +73,19 @@ nav a {
 #projekty h2 {
   grid-column: 1 / -1;
   margin: 0;
+}
+
+.card {
+  background-color: var(--barva-karta);
+  border: 0.0625rem solid var(--barva-ramecek);
+}
+
+th, td {
+  border: 0.0625rem solid var(--barva-ramecek);
+}
+
+footer {
+  border-top: 0.125rem solid var(--barva-ramecek);
 }
 
 img { max-width: 100%; height: auto; }
@@ -86,12 +123,50 @@ img { max-width: 100%; height: auto; }
 
 @media (prefers-color-scheme: dark) {
   :root {
-    /* TODO */
+    --barva-text: #f0f0f0;
+    --barva-pozadi: #121212;
+    --barva-karta: #1e1e1e;
+    --barva-hlavicka: #1a1a1a;
+    --barva-ramecek: #a0a0a0;
+    --barva-odkaz: #8ab4ff;
+    --barva-focus: #8ab4ff;
+  }
+  .skip-link {
+  border: 0.125rem solid #ffffff;
   }
 }
 
 @media (prefers-contrast: more) {
-  /* TODO */
+  :root {
+    --barva-text: #000000;
+    --barva-pozadi: #ffffff;
+    --barva-karta: #ffffff;
+    --barva-hlavicka: #ffffff;
+    --barva-ramecek: #000000;
+    --barva-odkaz: #0000b3;
+    --barva-focus: #000000;
+  }
+  * {
+    background-image: none !important;
+    text-shadow: none !important;
+  }
+  a {
+    text-decoration: underline;
+    text-decoration-thickness: 0.125rem;
+    text-underline-offset: 0.1875rem;
+  }
+  .site-header {
+    border-bottom-width: 0.25rem;
+  }
+  nav a,
+  .card,
+  th,
+  td {
+    border-width: 0.125rem;
+  }
+  footer {
+    border-top-width: 0.25rem;
+  }
 }
 
 @media (prefers-reduced-motion: reduce) {
